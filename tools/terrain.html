@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<title>Render terrain assets</title>
+<div class="plot"><canvas></canvas></div>
+<script src="terrain.js"></script>
+<script>
+const original = document.querySelector('canvas');
+for (const width of [800,1600]) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = width*.75;
+  canvas.getContext('2d').drawImage(original,0,0,width,width*.75);
+  const link = document.createElement('a');
+  link.href = canvas.toDataURL('image/webp',.72);
+  link.download = width === 800 ? 'terrain-small.webp' : 'terrain.webp';
+  link.textContent = 'Save ' + link.download;
+  document.body.prepend(link, document.createElement('br'));
+}
+</script>
+</html>

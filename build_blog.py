@@ -1,366 +1,128 @@
-#!/usr/bin/env python3
-"""
-Clean Blog CMS for Navid Mirnouri's GitHub Pages site.
-
-Usage:
-    python build_blog.py new
-    python build_blog.py build
-    python build_blog.py update-index
-    python build_blog.py all
-"""
-
-import datetime
-import html
-import re
-import sys
+"""Render trusted writing sources and refresh the static site index."""
+import argparse
+from datetime import date, datetime
+from html import escape
 from pathlib import Path
+import re
+from string import Template
+import xml.etree.ElementTree as ET
 
 import frontmatter
 import markdown
+from latex2mathml.converter import convert
 
-
-# ------------------------------------------------------------
-# Configuration
-# ------------------------------------------------------------
-
-ROOT_DIR = Path(__file__).parent.resolve()
-POSTS_DIR = ROOT_DIR / "blog" / "posts"
-OUTPUT_DIR = ROOT_DIR / "blog"
-TEMPLATE_FILE = ROOT_DIR / "post_template.html"
-INDEX_FILE = ROOT_DIR / "index.html"
-
-INDEX_START_MARKER = "<!-- BLOG_LIST_START -->"
-INDEX_END_MARKER = "<!-- BLOG_LIST_END -->"
-
-DATE_FORMATS = [
-    "%B %d, %Y",
-    "%B %Y",
-    "%Y-%m-%d",
-    "%d %B %Y",
-    "%b %d, %Y",
-    "%b %Y",
-]
-
-NEW_POST_TEMPLATE = """---
-title: "{title}"
-category: "{category}"
-tagline: "{tagline}"
-date: "{date}"
-read_time: "{read_time}"
-draft: false
----
-
-Write your post content here in Markdown.
-
-## Introduction
-
-Start with the problem or idea.
-
-## Details
-
-Add sections, lists, links, and code.
-
-    # Indented code block
-    print("Hello")
-
-## Conclusion
-
-Wrap it up.
-"""
-
-
-# ------------------------------------------------------------
-# Helpers
-# ------------------------------------------------------------
-
-def ensure_dirs():
-    POSTS_DIR.mkdir(parents=True, exist_ok=True)
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-
-
-def slugify(value):
-    value = str(value).lower().strip()
-    value = re.sub(r"[^\w\s-]", "", value)
-    value = re.sub(r"[\s_]+", "-", value)
-    value = re.sub(r"-+", "-", value)
-    return value.strip("-") or "post"
-
-
-def yaml_escape(value):
-    value = str(value)
-    value = value.replace("\n", " ").replace("\r", " ")
-    value = value.replace("\\", "\\\\").replace('"', '\\"')
-    return value
-
-
-def date_to_str(value):
-    if isinstance(value, datetime.datetime):
-        return value.strftime("%B %d, %Y")
-    if isinstance(value, datetime.date):
-        return value.strftime("%B %d, %Y")
-    return str(value).strip()
+ROOT = Path(__file__).resolve().parent
+DOMAIN = 'https://www.navidmirnouri.com'
+SOURCES = ROOT / 'writing'
+RELATED = {'mcp': 'mcp-behave', 'voice': 'Persian voice agent', 'rag': 'AdaptiveRAG',
+           'vec': 'vecdbc', 'gemma': 'Gemma', 'stack': 'Engineering domains'}
 
 
 def parse_date(value):
-    if isinstance(value, datetime.datetime):
-        return value
-
-    if isinstance(value, datetime.date):
-        return datetime.datetime(value.year, value.month, value.day)
-
-    value = str(value).strip()
-
-    for date_format in DATE_FORMATS:
+    display = str(value).split(' · ')[0]
+    for fmt in ('%Y-%m-%d', '%B %d, %Y', '%B %Y'):
         try:
-            return datetime.datetime.strptime(value, date_format)
+            return datetime.strptime(display, fmt)
         except ValueError:
             pass
-
-    return datetime.datetime.min
-
-
-def is_draft(value):
-    return str(value).strip().lower() in {"true", "yes", "1", "draft"}
-
-
-def render_template(template, context):
-    output = template
-
-    for key, value in context.items():
-        placeholder = "{{" + key + "}}"
-        output = output.replace(placeholder, str(value))
-
-    return output
+    raise ValueError(f'Unknown post date {display}')
 
 
 def render_markdown(text):
-    extensions = [
-        "markdown.extensions.fenced_code",
-        "markdown.extensions.tables",
-        "markdown.extensions.toc",
-        "markdown.extensions.smarty",
-        "markdown.extensions.sane_lists",
-    ]
+    """Allow display equations in math fences and highlight other fenced code."""
+    def fence(match):
+        if match[1] == 'math':
+            return '<div class="formula-block">' + convert(match[2], display='block') + '</div>'
+        return match[0]
 
-    return markdown.markdown(text, extensions=extensions)
-
-
-def load_posts(include_drafts=False):
-    posts = []
-
-    for path in sorted(POSTS_DIR.glob("*.md")):
-        post = frontmatter.load(path)
-        meta = post.metadata
-
-        if not include_drafts and is_draft(meta.get("draft", False)):
-            continue
-
-        title = str(meta.get("title", path.stem)).strip()
-        category = str(meta.get("category", "Uncategorized")).strip()
-        tagline = str(meta.get("tagline", "")).strip()
-        date_value = date_to_str(meta.get("date", ""))
-        read_time = str(meta.get("read_time", "5 min read")).strip()
-
-        posts.append(
-            {
-                "path": path,
-                "slug": path.stem,
-                "title": title,
-                "category": category,
-                "tagline": tagline,
-                "date": date_value,
-                "read_time": read_time,
-                "content": post.content,
-                "sort_date": parse_date(meta.get("date", "")),
-            }
-        )
-
-    posts.sort(key=lambda item: item["sort_date"], reverse=True)
-    return posts
+    text = re.sub(r"^`{3}([^\n]*)\n(.*?)^`{3}$",
+                  fence, text, flags=re.M | re.S)
+    return markdown.markdown(text, extensions=['fenced_code', 'codehilite', 'tables',
+                                                'footnotes', 'toc', 'sane_lists'],
+                             extension_configs={'codehilite': {'guess_lang': False}})
 
 
-# ------------------------------------------------------------
-# Commands
-# ------------------------------------------------------------
-
-def cmd_new():
-    """
-    Create a new Markdown blog post.
-    """
-
-    ensure_dirs()
-
-    title = input("Post title: ").strip()
-    if not title:
-        print("Title cannot be empty.")
-        return
-
-    category = input("Category: ").strip() or "Uncategorized"
-    tagline = input("Tagline: ").strip()
-    read_time = input("Read time, e.g. '10 min read': ").strip() or "5 min read"
-    date_value = datetime.date.today().strftime("%B %d, %Y")
-
-    filename = slugify(title) + ".md"
-    filepath = POSTS_DIR / filename
-
-    if filepath.exists():
-        print(f"File already exists: {filepath}")
-        return
-
-    content = NEW_POST_TEMPLATE.format(
-        title=yaml_escape(title),
-        category=yaml_escape(category),
-        tagline=yaml_escape(tagline),
-        date=date_value,
-        read_time=yaml_escape(read_time),
-    )
-
-    filepath.write_text(content, encoding="utf-8")
-
-    print(f"Created new post: {filepath}")
-    print("Edit it, then run: python build_blog.py build")
-
-
-def cmd_build():
-    """
-    Build HTML files from Markdown posts.
-    """
-
-    ensure_dirs()
-
-    if not TEMPLATE_FILE.exists():
-        print(f"Missing template file: {TEMPLATE_FILE}")
-        return
-
-    template = TEMPLATE_FILE.read_text(encoding="utf-8")
-    posts = load_posts(include_drafts=False)
-
-    if not posts:
-        print("No published posts found.")
-        return
-
-    current_year = datetime.date.today().year
-
-    for post in posts:
-        content_html = render_markdown(post["content"])
-
-        context = {
-            "TITLE": html.escape(post["title"]),
-            "CATEGORY": html.escape(post["category"]),
-            "TAGLINE": html.escape(post["tagline"]),
-            "DATE_DISPLAY": html.escape(post["date"]),
-            "READ_TIME": html.escape(post["read_time"]),
-            "CONTENT": content_html,
-            "YEAR": current_year,
-        }
-
-        output_path = OUTPUT_DIR / f"{post['slug']}.html"
-        output_html = render_template(template, context)
-        output_path.write_text(output_html, encoding="utf-8")
-
-        print(f"Built: {output_path.relative_to(ROOT_DIR)}")
-
-    print(f"Finished building {len(posts)} post(s).")
-
-
-def cmd_update_index():
-    """
-    Update the blog list inside index.html.
-
-    This requires these markers around the blog list in index.html:
-
-        <!-- BLOG_LIST_START -->
-        ...
-        <!-- BLOG_LIST_END -->
-    """
-
-    if not INDEX_FILE.exists():
-        print(f"Missing index file: {INDEX_FILE}")
-        return
-
-    index_html = INDEX_FILE.read_text(encoding="utf-8")
-
-    if INDEX_START_MARKER not in index_html or INDEX_END_MARKER not in index_html:
-        print("Could not find blog list markers in index.html.")
-        print("")
-        print("Add these markers around your blog list:")
-        print(INDEX_START_MARKER)
-        print("    <!-- blog entries -->")
-        print(INDEX_END_MARKER)
-        return
-
-    posts = load_posts(include_drafts=False)
-
+def build():
+    template = Template((ROOT / 'post_template.html').read_text())
     entries = []
+    urls = ['/', '/vps-mcp/', '/knowledge-graph', '/mcp-behave/']
+    rss_file = ROOT / 'feed.xml'
+    ET.register_namespace('atom', 'http://www.w3.org/2005/Atom')
+    rss = ET.parse(rss_file)
+    channel = rss.find('channel')
+    channel.find('link').text = DOMAIN + '/'
+    channel.find('{http://www.w3.org/2005/Atom}link').set('href', DOMAIN + '/feed.xml')
+    existing = {Path(item.findtext('link')).stem: item for item in channel.findall('item')}
+    for item in existing.values():
+        channel.remove(item)
+    seen = set()
+    for source in sorted(SOURCES.glob('*')):
+        if source.suffix not in {'.md', '.html'}:
+            continue
+        post = frontmatter.load(source)
+        slug = source.stem
+        if post.get('draft'):
+            continue
+        if slug in seen or not re.fullmatch('[a-z0-9-]+', slug):
+            raise ValueError(f'Duplicate or invalid slug {slug}')
+        seen.add(slug)
+        path = f'/blog/{slug}.html'
+        urls.append(path)
+        content = render_markdown(post.content) if source.suffix == '.md' else post.content
+        content = re.sub(r'<(pre|table)(?=[ >])', r'<\1 tabindex="0"', content)
+        duration = post.get('read_time') or f'{max(1,round(len(post.content.split()) / 220))} min read'
+        related = ''
+        if key := post.get('related'):
+            related = f'<a href="/#{key}">Related · {RELATED[key]} →</a>'
+        fields = {k: escape(str(post[k])) for k in ('title', 'date', 'tagline', 'category')}
+        output = template.substitute(**fields, duration=escape(duration), url=DOMAIN + path,
+                                     content=content, related=related)
+        (ROOT / path[1:]).write_text(output)
+        stamp = parse_date(post['date'])
+        item = existing.get(slug)
+        if item is None:
+            item = ET.Element('item')
+            ET.SubElement(item, 'guid').text = DOMAIN + path
+        for tag, value in [('title', post['title']), ('link', DOMAIN + path),
+                           ('description', post['tagline']), ('category', post['category'])]:
+            if item.find(tag) is None:
+                ET.SubElement(item, tag)
+            item.find(tag).text = value
+        entry = (f'  <a class="entry" href="{path}"><time datetime="{stamp:%Y-%m}">'
+                 f'{stamp:%b %Y}</time>{fields["title"]}</a>')
+        entries.append((stamp, entry, item))
 
-    for post in posts:
-        post_url = f"/blog/{post['slug']}.html"
+    entries.sort(key=lambda e: e[0], reverse=True)
+    index = ROOT / 'index.html'
+    start, end = '<!-- BLOG_LIST_START -->', '<!-- BLOG_LIST_END -->'
+    before, rest = index.read_text().split(start)
+    after = rest.split(end)[1]
+    index.write_text(before + start + '\n' + '\n'.join(e[1] for e in entries) + '\n  ' + end + after)
+    for _, _, item in entries:
+        channel.append(item)
+    if channel.find('lastBuildDate') is not None:
+        channel.remove(channel.find('lastBuildDate'))
+    ET.indent(rss)
+    rss.write(rss_file, encoding='utf-8', xml_declaration=True)
+    sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+    for url in urls:
+        ET.SubElement(ET.SubElement(sitemap,'url'),'loc').text = DOMAIN + url
+    ET.indent(sitemap)
+    ET.ElementTree(sitemap).write(ROOT / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
 
-        entry = f"""                    <div class="blog-entry">
-                        <span class="blog-date">{html.escape(post["date"])}</span>
-                        <span class="blog-category">{html.escape(post["category"])}</span>
-                        <h3>{html.escape(post["title"])}</h3>
-                        <p>{html.escape(post["tagline"])}</p>
-                        <span class="read-time">{html.escape(post["read_time"])}</span>
-                        <a href="{post_url}">Read more</a>
-                    </div>"""
 
-        entries.append(entry)
-
-    if entries:
-        blog_list_html = "\n".join(entries)
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('command', choices=['new', 'all', 'build', 'update-index'], default='all', nargs='?')
+    args = parser.parse_args()
+    if args.command == 'new':
+        title = input('Title? ').strip()
+        slug = re.sub('[^a-z0-9]+', '-', title.lower()).strip('-')
+        if not slug or (SOURCES / (slug + '.html')).exists():
+            parser.error('Choose a unique title with Latin letters or numbers')
+        post = frontmatter.Post('', title=title, date=date.today().isoformat(),
+                                tagline='', category='Engineering', draft=True)
+        with (SOURCES / (slug + '.md')).open('x') as out:
+            out.write(frontmatter.dumps(post) + '\n')
     else:
-        blog_list_html = "                    <p>No posts yet.</p>"
-
-    before, rest = index_html.split(INDEX_START_MARKER, 1)
-    _, after = rest.split(INDEX_END_MARKER, 1)
-
-    updated_html = (
-        before
-        + INDEX_START_MARKER
-        + "\n"
-        + blog_list_html
-        + "\n"
-        + INDEX_END_MARKER
-        + after
-    )
-
-    INDEX_FILE.write_text(updated_html, encoding="utf-8")
-
-    print(f"Updated blog list in {INDEX_FILE.name}")
-
-
-def cmd_all():
-    """
-    Build posts and update index.html.
-    """
-
-    cmd_build()
-    cmd_update_index()
-
-
-# ------------------------------------------------------------
-# CLI
-# ------------------------------------------------------------
-
-COMMANDS = {
-    "new": cmd_new,
-    "build": cmd_build,
-    "update-index": cmd_update_index,
-    "all": cmd_all,
-}
-
-
-def main():
-    if len(sys.argv) != 2 or sys.argv[1] not in COMMANDS:
-        print(__doc__)
-        print("Available commands:")
-        for command in COMMANDS:
-            print(f"    python build_blog.py {command}")
-        sys.exit(1)
-
-    COMMANDS[sys.argv[1]]()
-
-
-if __name__ == "__main__":
-    main()
+        build()

@@ -1,75 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Auditing and Monitoring Real-World MCP Servers with mcp-behave v0.5.8 — Navid Mirnouri</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/blog.css">
-
-    <meta name="description" content="A comparative runtime study of MCP servers, updated for mcp-behave v0.5.8: native tracing, inline monitoring, policy enforcement, behavioral lockfiles, and release validation.">
-    <meta name="author" content="Navid Mirnouri">
-    <meta property="og:title" content="Auditing and Monitoring Real-World MCP Servers with mcp-behave v0.5.8">
-    <meta property="og:description" content="From active behavioral audits to inline MCP monitoring: runtime evidence, fail-closed enforcement, native attribution and the limits of v0.5.8.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://navid72m.github.io/blog/auditing-mcp-servers-with-mcp-behave.html">
-    <link rel="canonical" href="https://navid72m.github.io/blog/auditing-mcp-servers-with-mcp-behave.html">
-    <link rel="alternate" type="application/rss+xml" title="Navid Mirnouri — Writing" href="/feed.xml">
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ4XLD7F9K"></script>
-    <script data-goatcounter="https://navid72m.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-NJ4XLD7F9K');
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auditing and Monitoring Real-World MCP Servers with mcp-behave v0.5.8 — Navid Mirnouri</title>
+<meta name="author" content="Navid Mirnouri">
+<meta name="description" content="Tool descriptions are declarations, not guarantees. A comparative study of runtime behavior, extended with live MCP monitoring, policy enforcement, tool-level attribution, and cross-platform release validation.">
+<link rel="canonical" href="https://www.navidmirnouri.com/blog/auditing-mcp-servers-with-mcp-behave.html">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Navid Mirnouri — Writing">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.navidmirnouri.com/blog/auditing-mcp-servers-with-mcp-behave.html">
+<meta property="og:title" content="Auditing and Monitoring Real-World MCP Servers with mcp-behave v0.5.8">
+<meta property="og:description" content="Tool descriptions are declarations, not guarantees. A comparative study of runtime behavior, extended with live MCP monitoring, policy enforcement, tool-level attribution, and cross-platform release validation.">
+<meta property="og:image" content="https://www.navidmirnouri.com/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/navid-favicon.svg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
 </head>
 <body>
-
-    <div class="trace-rail" aria-hidden="true">
-        <div class="trace-fill" id="trace-fill"></div>
-    </div>
-
-    <nav id="navbar">
-        <div class="nav-inner">
-            <a href="/" class="nav-logo"><span class="prompt">navid@systems</span>:~$</a>
-            <ul class="nav-links">
-                <li><a href="/#home">home</a></li>
-                <li><a href="/#stack">stack</a></li>
-                <li><a href="/#projects">projects</a></li>
-                <li><a href="/#research">research</a></li>
-                <li><a href="/#blog">writing</a></li>
-                <li><a href="/#contact">contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="post-head">
-        <p class="doc-path"><a href="/#blog">~/writing</a>/auditing-mcp-servers-with-mcp-behave</p>
-        <span class="post-category">Agentic Engineering</span>
-        <h1>Auditing and Monitoring Real-World MCP Servers with mcp-behave v0.5.8</h1>
-        <p class="post-tagline">Tool descriptions are declarations, not guarantees. A comparative study of runtime behavior, extended with live MCP monitoring, policy enforcement, tool-level attribution, and cross-platform release validation.</p>
-        <div class="post-meta">
-            <span><i class="far fa-calendar-alt"></i> November 2026 · Updated November 29</span>
-            <span><i class="far fa-clock"></i> 19 min read</span>
-            <span><i class="fas fa-user"></i> Navid Mirnouri</span>
-        </div>
-        <div class="like-widget" data-slug="auditing-mcp-servers-with-mcp-behave">
-            <button class="like-btn" id="like-btn" aria-pressed="false">
-                <i class="far fa-heart"></i>
-                <span class="like-count">–</span>
-                <span>likes</span>
-            </button>
-        </div>
-    </header>
-
-    <article class="post-body">
-        <div class="abstract">
+<a href="#main" class="skip">Skip to article</a>
+<header><div class="wrap bar">
+<a class="logo" href="/"><img src="/assets/navid-favicon.svg" width="54" height="34" alt="Navid Mirnouri home"></a>
+<a href="/#writing">← All writing</a>
+</div></header>
+<main id="main" class="essay">
+<div class="label">Agentic Engineering</div>
+<h1>Auditing and Monitoring Real-World MCP Servers with mcp-behave v0.5.8</h1>
+<p class="standfirst">Tool descriptions are declarations, not guarantees. A comparative study of runtime behavior, extended with live MCP monitoring, policy enforcement, tool-level attribution, and cross-platform release validation.</p>
+<p class="byline">Navid Mirnouri · November 2026 · Updated November 29 · 19 min read</p>
+<article>
+<div class="abstract">
             <div class="abstract-label">Abstract</div>
             <p>The <strong>Model Context Protocol (MCP)</strong> connects language models to local files, databases, shell tools and external APIs. Schema analysis can inspect the advertised interface, but cannot by itself establish what a server does during execution. In the original study, I used <strong><code>mcp-behave</code></strong>, an open-source behavioral auditor, to observe three published servers: <code>mcp-server-time</code>, <code>mcp-server-fetch</code> and <code>mcp-server-shell</code>. These experiments distinguish ordinary local computation, expected network egress and explicitly advertised host execution. This November 2026 update extends that study to <a href="https://github.com/navid72m/mcp-behave/releases/tag/v0.5.8">v0.5.8</a>, which combines active audits with inline <code>wrap</code> monitoring, behavioral lockfiles, protocol enforcement, schema-aware probe profiles, native event attribution and explicit coverage diagnostics. I also present the final RC4 validation results and a post-publication filesystem experiment on macOS. The central distinction remains: runtime observations are evidence of selected activity, not proof of comprehensive security or a substitute for OS isolation.</p>
         </div>
@@ -78,7 +39,7 @@
 
         <p>When a developer configures an MCP server in Claude Desktop, Cursor, or an autonomous CLI agent:</p>
 
-<pre><code>{
+<pre tabindex="0"><code>{
   "mcpServers": {
     "shell-helper": {
       "command": "python",
@@ -155,7 +116,7 @@ Differential Policy Analyzer  ──▶  Declared vs. Observed Behavioral Profil
 
         <p>Anthropic's <code>mcp-server-time</code> provides local timezone and offset conversions across three tools: <code>get_current_time</code>, <code>convert_time</code>, and <code>get_time_ago</code>.</p>
 
-<pre><code>$ mcp-behave /tmp/audit_env/bin/mcp-server-time
+<pre tabindex="0"><code>$ mcp-behave /tmp/audit_env/bin/mcp-server-time
 
 === STEP 1: observe (macos-dylib) ===
 [probe] discovered 3 tool(s)
@@ -186,7 +147,7 @@ Differential Policy Analyzer  ──▶  Declared vs. Observed Behavioral Profil
 
         <p>Inspecting the package's <code>server.py</code> reveals the underlying implementation:</p>
 
-<pre><code>class ShellServer:
+<pre tabindex="0"><code>class ShellServer:
     def execute_command(self, command: str) -> CommandResult:
         logger.info(f"Executing command: {command}")
         result = subprocess.run(
@@ -202,7 +163,7 @@ Differential Policy Analyzer  ──▶  Declared vs. Observed Behavioral Profil
 
         <p>However, from a security architecture perspective, running <code>mcp-behave</code> against this live package observes the true privilege tier of the server:</p>
 
-<pre><code>$ mcp-behave /tmp/audit_env/bin/python -m mcp_server_shell
+<pre tabindex="0"><code>$ mcp-behave /tmp/audit_env/bin/python -m mcp_server_shell
 
 === STEP 1: observe (macos-dylib) ===
 [probe] discovered 1 tool(s)
@@ -224,7 +185,7 @@ Differential Policy Analyzer  ──▶  Declared vs. Observed Behavioral Profil
 
         <p>To evaluate network observation, we audited the published <code>mcp-server-fetch</code>:</p>
 
-<pre><code>$ mcp-behave /tmp/audit_env/bin/mcp-server-fetch --no-readability-js
+<pre tabindex="0"><code>$ mcp-behave /tmp/audit_env/bin/mcp-server-fetch --no-readability-js
 
 === STEP 1: observe (macos-dylib) ===
 [probe] discovered 1 tool(s)
@@ -253,7 +214,7 @@ HTTP Request: GET http://example.com/ "HTTP/1.1 200 OK"
         <h2>4. Comparison Matrix: Observed Runtime Profiles</h2>
 
         <div class="table-wrap">
-            <table>
+            <table tabindex="0">
                 <thead>
                     <tr>
                         <th>Metric</th>
@@ -343,7 +304,7 @@ HTTP Request: GET http://example.com/ "HTTP/1.1 200 OK"
 
         <p>To improve trace reliability across child forks, we updated <code>macos_tracer.c</code> and <code>linux_tracer.c</code> to detect descriptor invalidation and re-open the trace file atomically with append semantics:</p>
 
-<pre><code>static void emit(const char *buf, size_t len) {
+<pre tabindex="0"><code>static void emit(const char *buf, size_t len) {
     if (g_trace_fd &lt; 0) {
         const char *path = getenv("MCP_BEHAVE_TRACE_FILE");
         if (path &amp;&amp; *path) g_trace_fd = open(path, O_WRONLY | O_APPEND | O_CREAT, 0600);
@@ -382,7 +343,7 @@ HTTP Request: GET http://example.com/ "HTTP/1.1 200 OK"
 
         <p>The proxy observes real requests and responses, tracks the server's advertised tools, and correlates selected native events with the corresponding MCP requests. Protocol messages and native telemetry travel on separate channels. It can also issue synthetic <code>tools/list</code> requests to re-verify the manifest during a session.</p>
 
-        <div class="table-wrap"><table>
+        <div class="table-wrap"><table tabindex="0">
           <thead><tr><th>Workflow</th><th>What it measures</th><th>When to use it</th></tr></thead>
           <tbody>
             <tr><td><code>audit</code></td><td>Behavior during generated or operator-supplied probes</td><td>Before adopting a server; controlled CI evaluation</td></tr>
@@ -394,7 +355,7 @@ HTTP Request: GET http://example.com/ "HTTP/1.1 200 OK"
 
         <h3>Start with a controlled filesystem server</h3>
         <p>Install or invoke the published package directly. Use a disposable test directory, not a workspace containing credentials or production data.</p>
-<pre><code>mkdir -p /tmp/mcp-behave-test
+<pre tabindex="0"><code>mkdir -p /tmp/mcp-behave-test
 
 uvx mcp-behave==0.5.8 wrap \
   --server filesystem \
@@ -402,7 +363,7 @@ uvx mcp-behave==0.5.8 wrap \
   -- npx -y @modelcontextprotocol/server-filesystem@2.4.1 \
   /tmp/mcp-behave-test</code></pre>
         <p>This command waits for an MCP client on stdin; it is not an interactive shell. In a client that uses the common <code>mcpServers</code> configuration format, the corresponding entry is:</p>
-<pre><code>{
+<pre tabindex="0"><code>{
   "mcpServers": {
     "filesystem": {
       "command": "uvx",
@@ -421,7 +382,7 @@ uvx mcp-behave==0.5.8 wrap \
 
         <h3>A post-publication experiment: native file-write attribution</h3>
         <p>On November 28, after publication, I used the exact public v0.5.8 package on macOS Apple Silicon to proxy the filesystem server above. The server advertised 16 tools. A client issued <code>write_file</code> and <code>read_file</code>, and the saved file contained the expected text. The following event is a shortened extract from the actual JSONL session:</p>
-<pre><code>{
+<pre tabindex="0"><code>{
   "event": "file_write",
   "target": "/private/tmp/mcp-behave-test/hello.txt",
   "source": "interposition",
@@ -431,7 +392,7 @@ uvx mcp-behave==0.5.8 wrap \
 }</code></pre>
         <p>The event appeared between the corresponding protocol request and response. The measured tool-call durations were 14.473 ms for the write and 1.937 ms for the read. These are end-to-end observed request durations, not measurements of proxy overhead alone.</p>
         <p>The recorded final status was <code>exit_code: 0</code>, <code>os_tracing_final: active</code>, <code>dropped_records: 0</code> and <code>telemetry_complete: false</code>. This last field is intentional: the bounded shutdown drain cannot prove that no unread native datagrams were lost. The result demonstrates successful tool-level attribution in this scenario, not complete syscall capture.</p>
-<pre><code>jq -c '
+<pre tabindex="0"><code>jq -c '
   select(.source == "interposition" and .current_tool != null)
   | {event, current_tool, request_id, target, evidence_tier}
 ' /tmp/mcp-behave-logs/sessions/*.jsonl</code></pre>
@@ -442,7 +403,7 @@ uvx mcp-behave==0.5.8 wrap \
         <h3>Schema-aware and profile-assisted active probing</h3>
         <p>Generic input synthesis now resolves local schema references with recursion bounds, merges supported <code>allOf</code> structures, handles nested arrays and objects, respects supported constraints, and validates generated arguments before calling a tool. Context pools distinguish directories from files grouped by extension, with containment checks for harvested entities. These changes help a probe reach tool logic instead of merely collecting validation errors.</p>
         <p>For stateful or domain-specific servers, such as Excel or database connectors, <code>--probe-profile</code> accepts an operator-authored declarative JSON profile with authorized directories, setup calls, explicit tool arguments and negative cases. Automatic coverage and profile-assisted coverage are reported separately. Mutating profiles require explicit authorization and suitable isolation. A profile is not an operating-system sandbox.</p>
-<pre><code>uvx mcp-behave==0.5.8 audit \
+<pre tabindex="0"><code>uvx mcp-behave==0.5.8 audit \
   --probe-profile profile.json \
   --sandbox docker \
   -- python -m my_mcp_server</code></pre>
@@ -466,7 +427,7 @@ v0.5.8: npm-assisted package/bin resolution → direct Node server launch
 
         <h2>9. Policy Enforcement: What Can Actually Be Blocked?</h2>
         <p>v0.5.8 is more than an observer, but it is not a general-purpose syscall firewall. The protocol filter and the operating-system sandbox have distinct trust boundaries.</p>
-        <div class="table-wrap"><table>
+        <div class="table-wrap"><table tabindex="0">
           <thead><tr><th>Layer</th><th>Implemented behavior</th><th>Limit</th></tr></thead>
           <tbody>
             <tr><td>Native observation</td><td>Selected file, network, process events and policy alerts</td><td>Alerts follow observed activity; cannot undo OS side effects</td></tr>
@@ -477,7 +438,7 @@ v0.5.8: npm-assisted package/bin resolution → direct Node server launch
           </tbody>
         </table></div>
         <p>Generate a multi-server lockfile in a controlled test environment, review its content, and then enable the proxy's enforcement path:</p>
-<pre><code>uvx mcp-behave==0.5.8 --lock --server-id my-server \
+<pre tabindex="0"><code>uvx mcp-behave==0.5.8 --lock --server-id my-server \
   python -m my_mcp_server
 
 uvx mcp-behave==0.5.8 wrap \
@@ -508,7 +469,7 @@ uvx mcp-behave==0.5.8 wrap \
 
         <h2>10. Release Validation: Evidence from the Frozen RC4 Candidate</h2>
         <p>The published version is based on commit <a href="https://github.com/navid72m/mcp-behave/commit/f3f506b2cf8c73f20f0cee7299fc5285ab60eedd"><code>f3f506b2</code></a>. Validation included independent regression reproductions, frozen source and artifact verification, and cross-platform tests. The following figures summarize the final release records; they are separate from the original three-server study and are not fresh measurements performed for this article.</p>
-        <div class="table-wrap"><table>
+        <div class="table-wrap"><table tabindex="0">
           <thead><tr><th>Release gate</th><th>Recorded RC4 result</th></tr></thead>
           <tbody>
             <tr><td>macOS regression suite</td><td>538 passed</td></tr>
@@ -521,7 +482,7 @@ uvx mcp-behave==0.5.8 wrap \
         </table></div>
 
         <h3>Seven real-world server workflows</h3>
-        <div class="table-wrap"><table>
+        <div class="table-wrap"><table tabindex="0">
           <thead><tr><th>Server</th><th>Wrap checks</th><th>Enforce checks</th></tr></thead>
           <tbody>
             <tr><td>MotherDuck</td><td>7/7</td><td>7/7</td></tr>
@@ -537,7 +498,7 @@ uvx mcp-behave==0.5.8 wrap \
 
         <h3>Runtime overhead, measured on RC4</h3>
         <p>The benchmark compares direct server requests with a native-traced proxy on the same synthetic workload. Values below are median request latency in milliseconds; the added latency is the difference between the two medians, not a universal per-call overhead.</p>
-        <div class="table-wrap"><table>
+        <div class="table-wrap"><table tabindex="0">
           <thead><tr><th>Workload</th><th>Direct p50</th><th>Traced p50</th><th>Difference</th><th>Traced p99</th></tr></thead>
           <tbody>
             <tr><td>Small</td><td>0.047</td><td>0.235</td><td>0.187</td><td>2.313</td></tr>
@@ -586,25 +547,8 @@ uvx mcp-behave==0.5.8 wrap \
             <a href="/feed.xml"><i class="fas fa-rss"></i> RSS feed</a>
             <a href="mailto:navid72m@gmail.com"><i class="fas fa-envelope"></i> Discuss via email</a>
         </div>
-    </article>
-
-    <footer>
-        <p id="footer-year">&copy; 2026 <a href="/">Navid Mirnouri</a>.</p>
-    </footer>
-
-    <script src="/assets/likes.js"></script>
-    <script>
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 40);
-
-            const traceFill = document.getElementById('trace-fill');
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrolled = scrollHeight > 0 ? (window.scrollY / scrollHeight) * 100 : 0;
-            traceFill.style.height = scrolled + '%';
-        });
-
-        document.getElementById('footer-year').textContent = `© ${new Date().getFullYear()} Navid Mirnouri.`;
-    </script>
+</article>
+<div class="links"><a href="/#mcp">Related · mcp-behave →</a><a href="/#contact">Get in touch ↗</a></div>
+</main>
 </body>
 </html>

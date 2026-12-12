@@ -1,75 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patterns All the Way Down — Navid Mirnouri</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/blog.css">
-
-    <meta name="description" content="Why are there patterns everywhere in the universe rather than nothing? A reflection on rules, causality, simulation theory, and how the question keeps folding back into a strange loop.">
-    <meta name="author" content="Navid Mirnouri">
-    <meta property="og:title" content="Patterns All the Way Down">
-    <meta property="og:description" content="Why are there patterns everywhere in the universe rather than nothing? A reflection on rules, causality, simulation theory, and how the question keeps folding back into a strange loop.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://navid72m.github.io/blog/patterns-all-the-way-down.html">
-    <link rel="canonical" href="https://navid72m.github.io/blog/patterns-all-the-way-down.html">
-    <link rel="alternate" type="application/rss+xml" title="Navid Mirnouri — Writing" href="/feed.xml">
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ4XLD7F9K"></script>
-    <script data-goatcounter="https://navid72m.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-NJ4XLD7F9K');
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patterns All the Way Down — Navid Mirnouri</title>
+<meta name="author" content="Navid Mirnouri">
+<meta name="description" content="Why are there patterns everywhere in the universe — and what happens when the question folds back on itself?">
+<link rel="canonical" href="https://www.navidmirnouri.com/blog/patterns-all-the-way-down.html">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Navid Mirnouri — Writing">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.navidmirnouri.com/blog/patterns-all-the-way-down.html">
+<meta property="og:title" content="Patterns All the Way Down">
+<meta property="og:description" content="Why are there patterns everywhere in the universe — and what happens when the question folds back on itself?">
+<meta property="og:image" content="https://www.navidmirnouri.com/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/navid-favicon.svg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
 </head>
 <body>
-
-    <div class="trace-rail" aria-hidden="true">
-        <div class="trace-fill" id="trace-fill"></div>
-    </div>
-
-    <nav id="navbar">
-        <div class="nav-inner">
-            <a href="/" class="nav-logo"><span class="prompt">navid@systems</span>:~$</a>
-            <ul class="nav-links">
-                <li><a href="/#home">home</a></li>
-                <li><a href="/#stack">stack</a></li>
-                <li><a href="/#projects">projects</a></li>
-                <li><a href="/#research">research</a></li>
-                <li><a href="/#blog">writing</a></li>
-                <li><a href="/#contact">contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="post-head">
-        <p class="doc-path"><a href="/#blog">~/writing</a>/patterns-all-the-way-down</p>
-        <span class="post-category">Reflections</span>
-        <h1>Patterns All the Way Down</h1>
-        <p class="post-tagline">Why are there patterns everywhere in the universe — and what happens when the question folds back on itself?</p>
-        <div class="post-meta">
-            <span><i class="far fa-calendar-alt"></i> August 2026</span>
-            <span><i class="far fa-clock"></i> 6 min read</span>
-            <span><i class="fas fa-user"></i> Navid Mirnouri</span>
-        </div>
-        <div class="like-widget" data-slug="patterns-all-the-way-down">
-            <button class="like-btn" id="like-btn" aria-pressed="false">
-                <i class="far fa-heart"></i>
-                <span class="like-count">–</span>
-                <span>likes</span>
-            </button>
-        </div>
-    </header>
-
-    <article class="post-body">
-        <div class="abstract">
+<a href="#main" class="skip">Skip to article</a>
+<header><div class="wrap bar">
+<a class="logo" href="/"><img src="/assets/navid-favicon.svg" width="54" height="34" alt="Navid Mirnouri home"></a>
+<a href="/#writing">← All writing</a>
+</div></header>
+<main id="main" class="essay">
+<div class="label">Reflections</div>
+<h1>Patterns All the Way Down</h1>
+<p class="standfirst">Why are there patterns everywhere in the universe — and what happens when the question folds back on itself?</p>
+<p class="byline">Navid Mirnouri · August 2026 · 6 min read</p>
+<article>
+<div class="abstract">
             <div class="abstract-label">In short</div>
             <p><strong>A reflection, not an argument.</strong> I don't have an answer here — just a question about why the universe is made of patterns at all, followed wherever it led: through rules, causality, simulation theory, and eventually into something that looks a lot like a strange loop.</p>
         </div>
@@ -105,7 +66,7 @@
         <p>We could represent it as a chain:</p>
 
         <div class="callout">
-            <pre style="font-family: 'IBM Plex Mono', monospace; margin: 0; white-space: pre-wrap;">Universe A
+            <pre tabindex="0" style="font-family: 'IBM Plex Mono', monospace; margin: 0; white-space: pre-wrap;">Universe A
   ↓
 Intelligence A
   ↓
@@ -129,7 +90,7 @@ Universe C
         <p>What if the chain eventually connects back to itself?</p>
 
         <div class="callout">
-            <pre style="font-family: 'IBM Plex Mono', monospace; margin: 0; white-space: pre-wrap;">Universe A
+            <pre tabindex="0" style="font-family: 'IBM Plex Mono', monospace; margin: 0; white-space: pre-wrap;">Universe A
   ↓
 Intelligence A
   ↓
@@ -170,25 +131,8 @@ Universe A</pre>
             <a href="/feed.xml"><i class="fas fa-rss"></i> RSS feed</a>
             <a href="mailto:navid72m@gmail.com"><i class="fas fa-envelope"></i> Discuss via email</a>
         </div>
-    </article>
-
-    <footer>
-        <p id="footer-year">&copy; 2026 <a href="/">Navid Mirnouri</a>.</p>
-    </footer>
-
-    <script src="/assets/likes.js"></script>
-    <script>
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 40);
-
-            const traceFill = document.getElementById('trace-fill');
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrolled = scrollHeight > 0 ? (window.scrollY / scrollHeight) * 100 : 0;
-            traceFill.style.height = scrolled + '%';
-        });
-
-        document.getElementById('footer-year').textContent = `© ${new Date().getFullYear()} Navid Mirnouri.`;
-    </script>
+</article>
+<div class="links"><a href="/#contact">Get in touch ↗</a></div>
+</main>
 </body>
 </html>

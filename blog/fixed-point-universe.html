@@ -1,75 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Can a Universe Explain Its Own Existence? A Fixed‑Point Proposal — Navid Mirnouri</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/blog.css">
-
-    <meta name="description" content="A research note on formalizing the intuition of a self‑producing world using fixed‑point theory. By Navid Mirnouri.">
-    <meta name="author" content="Navid Mirnouri">
-    <meta property="og:title" content="Can a Universe Explain Its Own Existence? A Fixed‑Point Proposal">
-    <meta property="og:description" content="A research note on formalizing self‑consistent worlds.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://navid72m.github.io/blog/fixed-point-universe.html">
-    <link rel="canonical" href="https://navid72m.github.io/blog/fixed-point-universe.html">
-    <link rel="alternate" type="application/rss+xml" title="Navid Mirnouri — Writing" href="/feed.xml">
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ4XLD7F9K"></script>
-    <script data-goatcounter="https://navid72m.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-NJ4XLD7F9K');
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a Universe Explain Its Own Existence? A Fixed‑Point Proposal — Navid Mirnouri</title>
+<meta name="author" content="Navid Mirnouri">
+<meta name="description" content="A research note on formalizing self‑consistent worlds.">
+<link rel="canonical" href="https://www.navidmirnouri.com/blog/fixed-point-universe.html">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Navid Mirnouri — Writing">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.navidmirnouri.com/blog/fixed-point-universe.html">
+<meta property="og:title" content="Can a Universe Explain Its Own Existence? A Fixed‑Point Proposal">
+<meta property="og:description" content="A research note on formalizing self‑consistent worlds.">
+<meta property="og:image" content="https://www.navidmirnouri.com/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/navid-favicon.svg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
 </head>
 <body>
-
-    <div class="trace-rail" aria-hidden="true">
-        <div class="trace-fill" id="trace-fill"></div>
-    </div>
-
-    <nav id="navbar">
-        <div class="nav-inner">
-            <a href="/" class="nav-logo"><span class="prompt">navid@systems</span>:~$</a>
-            <ul class="nav-links">
-                <li><a href="/#home">home</a></li>
-                <li><a href="/#stack">stack</a></li>
-                <li><a href="/#projects">projects</a></li>
-                <li><a href="/#research">research</a></li>
-                <li><a href="/#blog">writing</a></li>
-                <li><a href="/#contact">contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="post-head">
-        <p class="doc-path"><a href="/#blog">~/writing</a>/fixed-point-universe</p>
-        <span class="post-category">Mathematical Metaphysics</span>
-        <h1>Can a Universe Explain Its Own Existence? A Fixed‑Point Proposal</h1>
-        <p class="post-tagline">A research note on formalizing self‑consistent worlds.</p>
-        <div class="post-meta">
-            <span><i class="far fa-calendar-alt"></i> June 2, 2026</span>
-            <span><i class="far fa-clock"></i> 12 min read</span>
-            <span><i class="fas fa-user"></i> Navid Mirnouri</span>
-        </div>
-        <div class="like-widget" data-slug="fixed-point-universe">
-            <button class="like-btn" id="like-btn" aria-pressed="false">
-                <i class="far fa-heart"></i>
-                <span class="like-count">–</span>
-                <span>likes</span>
-            </button>
-        </div>
-    </header>
-
-    <article class="post-body">
-        <div class="abstract">
+<a href="#main" class="skip">Skip to article</a>
+<header><div class="wrap bar">
+<a class="logo" href="/"><img src="/assets/navid-favicon.svg" width="54" height="34" alt="Navid Mirnouri home"></a>
+<a href="/#writing">← All writing</a>
+</div></header>
+<main id="main" class="essay">
+<div class="label">Mathematical Metaphysics</div>
+<h1>Can a Universe Explain Its Own Existence? A Fixed‑Point Proposal</h1>
+<p class="standfirst">A research note on formalizing self‑consistent worlds.</p>
+<p class="byline">Navid Mirnouri · June 2, 2026 · 12 min read</p>
+<article>
+<div class="abstract">
             <div class="abstract-label">Abstract</div>
             <p>Why does anything exist? Every causal answer invites a further "why," leaving three options: an infinite regress, an unexplained brute fact, or a loop that closes on itself. This note develops the third. I formalize the intuition of a <strong>self‑representing world</strong> — a structure that knows itself completely — as a <strong>fixed point</strong> of an operator <code>A</code> on the space of all formal theories, where a self‑representing world is precisely a theory <code>T</code> satisfying <code>A(T) = T</code>. The operator <code>A</code> extracts the sentences a theory claims to be true of itself, and the space is equipped with the Cantor metric <code>d(T₁, T₂) = Σ 2⁻ⁱ |1_{pᵢ∈T₁} − 1_{pᵢ∈T₂}|</code>. I argue that the right operator can be seen as a logical self‑consequence map, and that this places the problem in the metric semantics of logic programs (Fitting, Apt & Pedreschi) as much as in the fixed‑point tradition of Banach. The payoff and its limit are stated plainly: if <code>A</code> can be shown to be a contraction on a complete space of worlds, Banach's theorem guarantees a <strong>unique</strong> self‑representing world, dissolving the <em>selection</em> problem (why this world among the consistent ones). However, no fixed‑point result can cross the gap from "mathematically consistent" to "actually instantiated" — the brute fact relocates rather than disappears. I close with a narrow, attackable research question: <strong>which self‑representation operators possess a unique non‑trivial fixed point under the Cantor metric, and could the actual universe's logical structure belong to that class?</strong></p>
         </div>
@@ -183,25 +144,8 @@
             <a href="/feed.xml"><i class="fas fa-rss"></i> RSS feed</a>
             <a href="mailto:navid72m@gmail.com"><i class="fas fa-envelope"></i> Discuss via email</a>
         </div>
-    </article>
-
-    <footer>
-        <p id="footer-year">&copy; 2026 <a href="/">Navid Mirnouri</a>.</p>
-    </footer>
-
-    <script src="/assets/likes.js"></script>
-    <script>
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 40);
-
-            const traceFill = document.getElementById('trace-fill');
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrolled = scrollHeight > 0 ? (window.scrollY / scrollHeight) * 100 : 0;
-            traceFill.style.height = scrolled + '%';
-        });
-
-        document.getElementById('footer-year').textContent = `© ${new Date().getFullYear()} Navid Mirnouri.`;
-    </script>
+</article>
+<div class="links"><a href="/#contact">Get in touch ↗</a></div>
+</main>
 </body>
 </html>

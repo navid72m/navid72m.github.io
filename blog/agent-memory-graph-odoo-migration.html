@@ -1,75 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giving Agents a Memory: A Knowledge Graph for an ERP Migration — Navid Mirnouri</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/blog.css">
-
-    <meta name="description" content="Inside a two-hop Odoo 17→19 migration pipeline and the multi-agent debugging framework, SQLite knowledge graph, and CLI built to keep AI coding agents coherent across weeks of sessions. By Navid Mirnouri.">
-    <meta name="author" content="Navid Mirnouri">
-    <meta property="og:title" content="Giving Agents a Memory: A Knowledge Graph for an ERP Migration">
-    <meta property="og:description" content="A graph-structured memory and CLI that turned stateless coding agents into a coordinated debugging team.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://navid72m.github.io/blog/agent-memory-graph-odoo-migration.html">
-    <link rel="canonical" href="https://navid72m.github.io/blog/agent-memory-graph-odoo-migration.html">
-    <link rel="alternate" type="application/rss+xml" title="Navid Mirnouri — Writing" href="/feed.xml">
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ4XLD7F9K"></script>
-    <script data-goatcounter="https://navid72m.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-NJ4XLD7F9K');
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giving Agents a Memory: A Knowledge Graph for an ERP Migration — Navid Mirnouri</title>
+<meta name="author" content="Navid Mirnouri">
+<meta name="description" content="Stateless coding agents can debug hard problems for an hour. Keeping thirteen of them coherent for six weeks needed something more than a longer prompt.">
+<link rel="canonical" href="https://www.navidmirnouri.com/blog/agent-memory-graph-odoo-migration.html">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Navid Mirnouri — Writing">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.navidmirnouri.com/blog/agent-memory-graph-odoo-migration.html">
+<meta property="og:title" content="Giving Agents a Memory: A Knowledge Graph for an ERP Migration">
+<meta property="og:description" content="Stateless coding agents can debug hard problems for an hour. Keeping thirteen of them coherent for six weeks needed something more than a longer prompt.">
+<meta property="og:image" content="https://www.navidmirnouri.com/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/navid-favicon.svg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
 </head>
 <body>
-
-    <div class="trace-rail" aria-hidden="true">
-        <div class="trace-fill" id="trace-fill"></div>
-    </div>
-
-    <nav id="navbar">
-        <div class="nav-inner">
-            <a href="/" class="nav-logo"><span class="prompt">navid@systems</span>:~$</a>
-            <ul class="nav-links">
-                <li><a href="/#home">home</a></li>
-                <li><a href="/#stack">stack</a></li>
-                <li><a href="/#projects">projects</a></li>
-                <li><a href="/#research">research</a></li>
-                <li><a href="/#blog">writing</a></li>
-                <li><a href="/#contact">contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="post-head">
-        <p class="doc-path"><a href="/#blog">~/writing</a>/agent-memory-graph-odoo-migration</p>
-        <span class="post-category">Agentic Engineering</span>
-        <h1>Giving Agents a Memory: A Knowledge Graph for an ERP Migration</h1>
-        <p class="post-tagline">Stateless coding agents can debug hard problems for an hour. Keeping thirteen of them coherent for six weeks needed something more than a longer prompt.</p>
-        <div class="post-meta">
-            <span><i class="far fa-calendar-alt"></i> July 2026</span>
-            <span><i class="far fa-clock"></i> 15 min read</span>
-            <span><i class="fas fa-user"></i> Navid Mirnouri</span>
-        </div>
-        <div class="like-widget" data-slug="agent-memory-graph-odoo-migration">
-            <button class="like-btn" id="like-btn" aria-pressed="false">
-                <i class="far fa-heart"></i>
-                <span class="like-count">–</span>
-                <span>likes</span>
-            </button>
-        </div>
-    </header>
-
-    <article class="post-body">
-        <div class="abstract">
+<a href="#main" class="skip">Skip to article</a>
+<header><div class="wrap bar">
+<a class="logo" href="/"><img src="/assets/navid-favicon.svg" width="54" height="34" alt="Navid Mirnouri home"></a>
+<a href="/#writing">← All writing</a>
+</div></header>
+<main id="main" class="essay">
+<div class="label">Agentic Engineering</div>
+<h1>Giving Agents a Memory: A Knowledge Graph for an ERP Migration</h1>
+<p class="standfirst">Stateless coding agents can debug hard problems for an hour. Keeping thirteen of them coherent for six weeks needed something more than a longer prompt.</p>
+<p class="byline">Navid Mirnouri · July 2026 · 15 min read</p>
+<article>
+<div class="abstract">
             <div class="abstract-label">Abstract</div>
             <p>I'm migrating an organization's ERP system from Odoo 17 Enterprise to Odoo 19 — a two-hop schema migration (17→18→19) through a version whose Community-edition upgrade scripts are open source and whose Enterprise scripts aren't, self-hosted, in Docker, from scratch. The pipeline itself is <strong>oracle-driven</strong> — it never guesses schema, it asks live reference databases — and builds the migration <strong>twice</strong>, once as a diagnostic scaffold and once as the real thing, gated by whether Odoo 19 actually boots. Debugging it is run by a <strong>thirteen-agent framework</strong> (triage, investigate, repair-plan, implement, review, postmortem, and more) operating across both Claude Code and an agentic CLI called opencode. The problem that framework kept hitting: every agent invocation starts from zero. So alongside the pipeline I built a small <strong>SQLite knowledge graph and CLI</strong> that gives the debugging process itself a durable, queryable memory — and, after one embarrassing lesson about what "durable" actually requires, a workflow rule that every finding gets persisted before anything moves forward.</p>
         </div>
@@ -199,25 +160,8 @@ if has_postmortem:                       → @retro</div>
             <a href="/feed.xml"><i class="fas fa-rss"></i> RSS feed</a>
             <a href="mailto:navid72m@gmail.com"><i class="fas fa-envelope"></i> Discuss via email</a>
         </div>
-    </article>
-
-    <footer>
-        <p id="footer-year">&copy; 2026 <a href="/">Navid Mirnouri</a>.</p>
-    </footer>
-
-    <script src="/assets/likes.js"></script>
-    <script>
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 40);
-
-            const traceFill = document.getElementById('trace-fill');
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrolled = scrollHeight > 0 ? (window.scrollY / scrollHeight) * 100 : 0;
-            traceFill.style.height = scrolled + '%';
-        });
-
-        document.getElementById('footer-year').textContent = `© ${new Date().getFullYear()} Navid Mirnouri.`;
-    </script>
+</article>
+<div class="links"><a href="/#stack">Related · Engineering domains →</a><a href="/#contact">Get in touch ↗</a></div>
+</main>
 </body>
 </html>

@@ -1,56 +1,50 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel>
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
     <title>Navid Mirnouri — Writing</title>
-    <link>https://navid72m.github.io/</link>
+    <link>https://www.navidmirnouri.com/</link>
     <description>Notes on agentic engineering, systems programming, and the philosophy of mind.</description>
     <language>en-us</language>
-    <atom:link href="https://navid72m.github.io/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 18 Nov 2026 00:00:00 GMT</lastBuildDate>
-
+    <atom:link href="https://www.navidmirnouri.com/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-        <title>Auditing Real-World MCP Servers with mcp-behave: A Ground-Truth Comparative Study</title>
-        <link>https://navid72m.github.io/blog/auditing-mcp-servers-with-mcp-behave.html</link>
-        <guid isPermaLink="true">https://navid72m.github.io/blog/auditing-mcp-servers-with-mcp-behave.html</guid>
-        <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
-        <category>Agentic Engineering</category>
-        <description>Tool descriptions are marketing copy. Why static registry scanners fail and how dynamic syscall auditing catches unconstrained shell access and network egress in production Model Context Protocol servers.</description>
+      <title>Auditing and Monitoring Real-World MCP Servers with mcp-behave v0.5.8</title>
+      <link>https://www.navidmirnouri.com/blog/auditing-mcp-servers-with-mcp-behave.html</link>
+      <guid isPermaLink="true">https://navid72m.github.io/blog/auditing-mcp-servers-with-mcp-behave.html</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+      <category>Agentic Engineering</category>
+      <description>Tool descriptions are declarations, not guarantees. A comparative study of runtime behavior, extended with live MCP monitoring, policy enforcement, tool-level attribution, and cross-platform release validation.</description>
     </item>
-
     <item>
-        <title>Patterns All the Way Down</title>
-        <link>https://navid72m.github.io/blog/patterns-all-the-way-down.html</link>
-        <guid isPermaLink="true">https://navid72m.github.io/blog/patterns-all-the-way-down.html</guid>
-        <pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate>
-        <category>Reflections</category>
-        <description>Why are there patterns everywhere in the universe rather than nothing? A reflection on rules, causality, simulation theory, and how the question keeps folding back into a strange loop.</description>
+      <title>How to Vibe-Code at Scale</title>
+      <link>https://www.navidmirnouri.com/blog/how-to-vibecode-at-scale.html</link>
+      <guid isPermaLink="true">https://navid72m.github.io/blog/how-to-vibecode-at-scale.html</guid>
+      <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Agentic Engineering</category>
+      <description>On losing the thread of your own codebase — and the one habit that got it back.</description>
     </item>
-
     <item>
-        <title>How to Vibe-Code at Scale</title>
-        <link>https://navid72m.github.io/blog/how-to-vibecode-at-scale.html</link>
-        <guid isPermaLink="true">https://navid72m.github.io/blog/how-to-vibecode-at-scale.html</guid>
-        <pubDate>Sat, 01 Aug 2026 00:00:00 GMT</pubDate>
-        <category>Agentic Engineering</category>
-        <description>Every article I'd written until now was AI-generated. This one isn't — a look at how I nearly lost ownership of a 10,000-line Odoo migration codebase, and the one habit that got it back.</description>
+      <title>Patterns All the Way Down</title>
+      <link>https://www.navidmirnouri.com/blog/patterns-all-the-way-down.html</link>
+      <guid isPermaLink="true">https://navid72m.github.io/blog/patterns-all-the-way-down.html</guid>
+      <pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate>
+      <category>Reflections</category>
+      <description>Why are there patterns everywhere in the universe — and what happens when the question folds back on itself?</description>
     </item>
-
     <item>
-        <title>Giving Agents a Memory: A Knowledge Graph for an ERP Migration</title>
-        <link>https://navid72m.github.io/blog/agent-memory-graph-odoo-migration.html</link>
-        <guid isPermaLink="true">https://navid72m.github.io/blog/agent-memory-graph-odoo-migration.html</guid>
-        <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
-        <category>Agentic Engineering</category>
-        <description>Debugging a two-hop Odoo 17→19 migration with a thirteen-agent AI framework kept hitting the same wall: every session started from zero. A SQLite knowledge graph and CLI — plus a hard-learned lesson about what "durable" actually requires — fixed that.</description>
+      <title>Giving Agents a Memory: A Knowledge Graph for an ERP Migration</title>
+      <link>https://www.navidmirnouri.com/blog/agent-memory-graph-odoo-migration.html</link>
+      <guid isPermaLink="true">https://navid72m.github.io/blog/agent-memory-graph-odoo-migration.html</guid>
+      <pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate>
+      <category>Agentic Engineering</category>
+      <description>Stateless coding agents can debug hard problems for an hour. Keeping thirteen of them coherent for six weeks needed something more than a longer prompt.</description>
     </item>
-
     <item>
-        <title>Can a Universe Explain Its Own Existence? A Fixed-Point Proposal</title>
-        <link>https://navid72m.github.io/blog/fixed-point-universe.html</link>
-        <guid isPermaLink="true">https://navid72m.github.io/blog/fixed-point-universe.html</guid>
-        <pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate>
-        <category>Mathematical Metaphysics</category>
-        <description>A research note on formalizing the intuition of a self-producing world. If reality is a structure that generates itself, that's a fixed point of a generating operator — and mathematics already has theorems about when those exist and are unique.</description>
+      <title>Can a Universe Explain Its Own Existence? A Fixed‑Point Proposal</title>
+      <link>https://www.navidmirnouri.com/blog/fixed-point-universe.html</link>
+      <guid isPermaLink="true">https://navid72m.github.io/blog/fixed-point-universe.html</guid>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate>
+      <category>Mathematical Metaphysics</category>
+      <description>A research note on formalizing self‑consistent worlds.</description>
     </item>
-</channel>
+  </channel>
 </rss>

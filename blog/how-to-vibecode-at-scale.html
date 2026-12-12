@@ -1,75 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Vibe-Code at Scale — Navid Mirnouri</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/assets/blog.css">
-
-    <meta name="description" content="Every article I'd written until now was AI-generated. This one isn't — a look at how I nearly lost ownership of a 10,000-line Odoo migration codebase, and the one habit that got it back.">
-    <meta name="author" content="Navid Mirnouri">
-    <meta property="og:title" content="How to Vibe-Code at Scale">
-    <meta property="og:description" content="Every article I'd written until now was AI-generated. This one isn't — a look at how I nearly lost ownership of a 10,000-line Odoo migration codebase, and the one habit that got it back.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://navid72m.github.io/blog/how-to-vibecode-at-scale.html">
-    <link rel="canonical" href="https://navid72m.github.io/blog/how-to-vibecode-at-scale.html">
-    <link rel="alternate" type="application/rss+xml" title="Navid Mirnouri — Writing" href="/feed.xml">
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ4XLD7F9K"></script>
-    <script data-goatcounter="https://navid72m.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-NJ4XLD7F9K');
-    </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Vibe-Code at Scale — Navid Mirnouri</title>
+<meta name="author" content="Navid Mirnouri">
+<meta name="description" content="On losing the thread of your own codebase — and the one habit that got it back.">
+<link rel="canonical" href="https://www.navidmirnouri.com/blog/how-to-vibecode-at-scale.html">
+<link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Navid Mirnouri — Writing">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.navidmirnouri.com/blog/how-to-vibecode-at-scale.html">
+<meta property="og:title" content="How to Vibe-Code at Scale">
+<meta property="og:description" content="On losing the thread of your own codebase — and the one habit that got it back.">
+<meta property="og:image" content="https://www.navidmirnouri.com/assets/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/navid-favicon.svg">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/blog.css">
 </head>
 <body>
-
-    <div class="trace-rail" aria-hidden="true">
-        <div class="trace-fill" id="trace-fill"></div>
-    </div>
-
-    <nav id="navbar">
-        <div class="nav-inner">
-            <a href="/" class="nav-logo"><span class="prompt">navid@systems</span>:~$</a>
-            <ul class="nav-links">
-                <li><a href="/#home">home</a></li>
-                <li><a href="/#stack">stack</a></li>
-                <li><a href="/#projects">projects</a></li>
-                <li><a href="/#research">research</a></li>
-                <li><a href="/#blog">writing</a></li>
-                <li><a href="/#contact">contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header class="post-head">
-        <p class="doc-path"><a href="/#blog">~/writing</a>/how-to-vibecode-at-scale</p>
-        <span class="post-category">Agentic Engineering</span>
-        <h1>How to Vibe-Code at Scale</h1>
-        <p class="post-tagline">On losing the thread of your own codebase — and the one habit that got it back.</p>
-        <div class="post-meta">
-            <span><i class="far fa-calendar-alt"></i> August 2026</span>
-            <span><i class="far fa-clock"></i> 5 min read</span>
-            <span><i class="fas fa-user"></i> Navid Mirnouri</span>
-        </div>
-        <div class="like-widget" data-slug="how-to-vibecode-at-scale">
-            <button class="like-btn" id="like-btn" aria-pressed="false">
-                <i class="far fa-heart"></i>
-                <span class="like-count">–</span>
-                <span>likes</span>
-            </button>
-        </div>
-    </header>
-
-    <article class="post-body">
-        <div class="abstract">
+<a href="#main" class="skip">Skip to article</a>
+<header><div class="wrap bar">
+<a class="logo" href="/"><img src="/assets/navid-favicon.svg" width="54" height="34" alt="Navid Mirnouri home"></a>
+<a href="/#writing">← All writing</a>
+</div></header>
+<main id="main" class="essay">
+<div class="label">Agentic Engineering</div>
+<h1>How to Vibe-Code at Scale</h1>
+<p class="standfirst">On losing the thread of your own codebase — and the one habit that got it back.</p>
+<p class="byline">Navid Mirnouri · August 2026 · 5 min read</p>
+<article>
+<div class="abstract">
             <div class="abstract-label">In short</div>
             <p><strong>Every article I've written until now was AI-generated. This one isn't.</strong> The same habit that let AI write my words let it quietly take over my code — until a production migration raised the stakes enough that I had to change how I worked with it.</p>
         </div>
@@ -106,25 +67,8 @@
             <a href="/feed.xml"><i class="fas fa-rss"></i> RSS feed</a>
             <a href="mailto:navid72m@gmail.com"><i class="fas fa-envelope"></i> Discuss via email</a>
         </div>
-    </article>
-
-    <footer>
-        <p id="footer-year">&copy; 2026 <a href="/">Navid Mirnouri</a>.</p>
-    </footer>
-
-    <script src="/assets/likes.js"></script>
-    <script>
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            navbar.classList.toggle('scrolled', window.scrollY > 40);
-
-            const traceFill = document.getElementById('trace-fill');
-            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrolled = scrollHeight > 0 ? (window.scrollY / scrollHeight) * 100 : 0;
-            traceFill.style.height = scrolled + '%';
-        });
-
-        document.getElementById('footer-year').textContent = `© ${new Date().getFullYear()} Navid Mirnouri.`;
-    </script>
+</article>
+<div class="links"><a href="/#contact">Get in touch ↗</a></div>
+</main>
 </body>
 </html>
